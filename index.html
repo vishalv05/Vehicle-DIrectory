@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vehicle Directory Search</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">Vehicle Directory</p>
+        <h1>Find a resident by vehicle number</h1>
+        <p class="intro">
+          Search cars and two-wheelers from your Google Spreadsheet. The page
+          reads directly from the sheet, so updates appear automatically.
+        </p>
+      </section>
+
+      <section class="panel" aria-labelledby="search-title">
+        <div class="panel-header">
+          <h2 id="search-title">Search</h2>
+          <p id="directory-status" class="status">Loading vehicle directory...</p>
+        </div>
+
+        <label class="search-label" for="vehicle-search">Vehicle number</label>
+        <div class="search-row">
+          <input
+            id="vehicle-search"
+            name="vehicle-search"
+            type="search"
+            inputmode="text"
+            autocomplete="off"
+            placeholder="Example: GJ 27 CM 0227"
+            aria-describedby="search-help"
+          />
+          <button id="clear-search" type="button">Clear</button>
+        </div>
+        <p id="search-help" class="search-help">
+          You can type full or partial vehicle numbers. Spaces and case do not
+          matter.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="results-header">
+          <h2>Matches</h2>
+          <p id="match-count" class="match-count">0 matches</p>
+        </div>
+        <div id="results" class="results" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
